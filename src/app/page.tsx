@@ -1,102 +1,78 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function Page() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-pink-50 to-yellow-50 flex flex-col">
+      
+      {/* Navbar */}
+      <nav className="bg-white/90 backdrop-blur-md shadow-md px-8 py-4 flex justify-between items-center sticky top-0 z-50">
+        <h1 className="text-3xl font-extrabold text-blue-600">🌟 PAIB School</h1>
+        <div className="space-x-8 text-lg">
+          <Link href="/" className="hover:text-blue-600 transition">Home</Link>
+          <Link href="/about" className="hover:text-blue-600 transition">About</Link>
+          <Link href="/contact" className="hover:text-blue-600 transition">Contact</Link>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="flex-1 flex flex-col items-center justify-center text-center px-6 py-16 bg-gradient-to-r from-blue-200 via-pink-100 to-yellow-100">
+        <h2 className="text-5xl md:text-6xl font-extrabold text-blue-700 mb-6 drop-shadow-lg">
+          Welcome to PAIB School
+        </h2>
+        <p className="text-lg md:text-xl text-gray-700 max-w-2xl mb-8 leading-relaxed">
+          Where <span className="font-semibold text-pink-600">learning</span> meets <span className="font-semibold text-yellow-600">creativity</span>.  
+          We nurture bright minds with modern education, values, and opportunities.
+        </p>
+        <div className="space-x-4">
+          <Link href="/about">
+            <button className="px-6 py-3 rounded-full bg-gradient-to-r from-blue-500 to-pink-500 text-white font-semibold shadow-lg hover:scale-105 transition">
+              Learn More
+            </button>
+          </Link>
+          <Link href="/contact">
+            <button className="px-6 py-3 rounded-full bg-white border border-blue-300 text-blue-600 font-semibold shadow hover:bg-blue-50 hover:scale-105 transition">
+              Contact Us
+            </button>
+          </Link>
+        </div>
+      </section>
+
+      {/* Highlights Section */}
+      <section className="grid md:grid-cols-3 gap-8 px-8 py-16 max-w-6xl mx-auto">
+        <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+          <h3 className="text-2xl font-bold text-blue-600 mb-3">📘 Quality Education</h3>
+          <p className="text-gray-600">
+            Experienced teachers and modern methods to build a strong academic foundation.
+          </p>
+        </div>
+        <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+          <h3 className="text-2xl font-bold text-pink-600 mb-3">⚽ Activities & Sports</h3>
+          <p className="text-gray-600">
+            Balanced growth with arts, sports, and cultural programs for every student.
+          </p>
+        </div>
+        <div className="bg-white rounded-2xl shadow-lg p-6 hover:shadow-2xl transition">
+          <h3 className="text-2xl font-bold text-yellow-600 mb-3">💻 Smart Learning</h3>
+          <p className="text-gray-600">
+            Digital classrooms and creative projects to prepare for the future.
+          </p>
+        </div>
+      </section>
+
+      {/* Call To Action */}
+      <section className="bg-gradient-to-r from-blue-500 to-pink-500 text-white text-center py-16">
+        <h2 className="text-3xl md:text-4xl font-bold mb-4">Join PAIB School Today!</h2>
+        <p className="mb-6 text-lg">Admissions are now open for the new academic year 🎓</p>
+        <Link href="/contact">
+          <button className="px-8 py-4 rounded-full bg-white text-blue-600 font-semibold shadow-lg hover:scale-105 transition">
+            Apply Now
+          </button>
+        </Link>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-white/90 text-center p-4 text-gray-600 text-sm mt-6 shadow-inner">
+        © {new Date().getFullYear()} PAIB School. All rights reserved.
       </footer>
     </div>
   );
